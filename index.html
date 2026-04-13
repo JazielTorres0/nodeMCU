@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control LED NodeMCU</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      text-align: center; 
+      margin-top: 50px; 
+    }
+    button { 
+      padding: 10px 20px; 
+      font-size: 16px; 
+      margin: 10px; 
+      cursor: pointer; 
+    }
+    .on { background-color: #4CAF50; color: white; }
+    .off { background-color: #f44336; color: white; }
+  </style>
+</head>
+<body>
+  <h1>Control LED NodeMCU</h1>
+  <button class="on" onclick="controlLED('on')">ENCENDER</button>
+  <button class="off" onclick="controlLED('off')">APAGAR</button>
+  <script>
+    function controlLED(state) {
+      fetch(`/led?state=${state}`)
+        .then(response => console.log("LED actualizado"));
+    }
+  </script>
+</body>
+</html>
